@@ -8,6 +8,8 @@ import { useDashboard } from '../hooks/queries'
 import { formatCurrency, formatDate, formatOrderNumber } from '../utils/format'
 import { Link } from 'react-router-dom'
 
+const compact = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
+
 export default function DashboardPage() {
   const { data, isPending, isError, refetch } = useDashboard()
 
@@ -39,7 +41,7 @@ export default function DashboardPage() {
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} />
                     <XAxis dataKey="month" tickLine={false} />
-                    <YAxis tickFormatter={(v: number) => `${Math.round(v / 1000)}k`} tickLine={false} axisLine={false} width={40} />
+                    <YAxis domain={[0, (max: number) => Math.ceil(max / 10000) * 10000]} tickCount={4} tickFormatter={(v: number) => `${compact.format(v / 1000)}k`} tickLine={false} axisLine={false} width={48} />
                     <Tooltip formatter={(v) => formatCurrency(Number(v))} />
                     <Area type="monotone" dataKey="receita" name="Receita" stroke="#4f46e5" strokeWidth={2} fill="url(#rev)" />
                   </AreaChart>
@@ -56,7 +58,7 @@ export default function DashboardPage() {
                     margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
                   >
                     <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="label" tickLine={false} />
+                    <XAxis dataKey="label" tickLine={false} interval={0} tick={{ fontSize: 12 }} />
                     <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={30} />
                     <Tooltip />
                     <Bar dataKey="total" name="Pedidos" fill="#6366f1" radius={[4, 4, 0, 0]} />
